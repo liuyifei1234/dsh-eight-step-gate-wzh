@@ -1,0 +1,97 @@
+{
+  "name": "@qlheric/dsh-eight-step-gate",
+  "version": "0.5.3",
+  "description": "DSH 八步质量门（第一批）：第⑥步假测试断言探针 + 第③步危险模式门。零运行时依赖、只读、每道门自带 --self-test 阴性对照。",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./lib/*": "./lib/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "lib/**",
+    "cli/**",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "quality-gate",
+    "code-review",
+    "fake-test",
+    "assertion",
+    "security",
+    "static-analysis",
+    "readonly"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qlheric/dsh-eight-step-gate.git"
+  },
+  "homepage": "https://github.com/qlheric/dsh-eight-step-gate#readme",
+  "bugs": {
+    "url": "https://github.com/qlheric/dsh-eight-step-gate/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test",
+    "gate:assertions": "node cli/assertion-probe.mjs",
+    "gate:dangerous": "node cli/dangerous-patterns.mjs",
+    "gate:requirements": "node cli/requirement-coverage.mjs",
+    "gate:edges": "node cli/edge-conditions.mjs",
+    "gate:observability": "node cli/observability-rollback.mjs",
+    "gate:signoff": "node cli/signoff.mjs",
+    "selftest:assertions": "node cli/assertion-probe.mjs --self-test",
+    "selftest:dangerous": "node cli/dangerous-patterns.mjs --self-test",
+    "selftest:requirements": "node cli/requirement-coverage.mjs --self-test",
+    "selftest:edges": "node cli/edge-conditions.mjs --self-test",
+    "selftest:observability": "node cli/observability-rollback.mjs --self-test",
+    "selftest:signoff": "node cli/signoff.mjs --self-test",
+    "rule-check": "node cli/dangerous-patterns.mjs --rule-check",
+    "gate:all": "node cli/gate-all.mjs",
+    "selftest:all": "node cli/gate-all.mjs --self-test",
+    "gate:auto": "node cli/gate-auto.mjs",
+    "selftest:auto": "node cli/gate-auto.mjs --self-test",
+    "check:host-contract": "node cli/check-host-contract.mjs",
+    "selftest:host-contract": "node cli/check-host-contract.mjs --self-test",
+    "gate:merge": "node cli/gate-merge.mjs",
+    "selftest:merge": "node cli/gate-merge.mjs --self-test"
+  },
+  "meta": {
+    "title": "DSH 八步质量门（Eight-Step Gate）",
+    "description": "把「AI 写的代码能不能上线」拆成八步的可执行门链。六道门 + 两条入口：npm run gate:all（全仓六门）与 npm run gate:auto（只审改动面，GREEN 静默）；宿主内每轮结束自动跑。"
+  },
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.1 <0.3.0",
+      "dshReleases": {
+        "0.2.2-rc.1": "compatible"
+      },
+      "profiles": [
+        "web",
+        "desktop"
+      ]
+    }
+  },
+  "author": "qlheric"
+}
